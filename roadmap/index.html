@@ -9,414 +9,48 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
 <style>
-:root {
-  color-scheme: dark;
-  --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-  --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
-  /* 4px spacing scale & nested radius cascade */
-  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
-  --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 36px; --r-pill: 9999px;
-  /* SpoolTrack sleek dark-mode slate/charcoal surfaces */
-  --surface: #0b0e14;
-  --surface-bright: #141923;
-  --surface-dim: #1b2230;
-  --surface-high: #232c3d;
-  --on-surface: #eef2f7;
-  --on-surface-variant: rgba(238, 242, 247, 0.66);
-  --on-surface-low: rgba(238, 242, 247, 0.10);
-  --stroke: rgba(238, 242, 247, 0.14);
-  /* Functional accents */
-  --blue: #0A84FF;      --blue-bg: rgba(10, 132, 255, 0.14);
-  --amber: #FF9F0A;     --amber-bg: rgba(255, 159, 10, 0.14);
-  --teal: #2dd4bf;      --teal-bg: rgba(45, 212, 191, 0.13);
-  --purple: #b892ff;    --purple-bg: rgba(184, 146, 255, 0.14);
-  --accent: #0A84FF;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html, body { max-width: 100%; overflow-x: clip; }
-body {
-  margin: 0;
-  background: var(--surface);
-  color: var(--on-surface);
-  font: 400 17px/24px var(--ff-sans);
-  -webkit-font-smoothing: antialiased;
-}
-
-main.lumi-root {
-  --page-px: 16px;
-  width: 100%;
-  max-width: 680px;
-  margin-inline: auto;
-  padding: 64px var(--page-px) 56px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--sp-2xl);
-  container-type: inline-size;
-  container-name: lumi;
-}
-@media (min-width: 560px) {
-  main.lumi-root {
-    --page-px: 24px;
-    padding: 72px var(--page-px) 64px;
-  }
-}
-main.lumi-root > section { width: 100%; }
-main.lumi-root > *, .lumi-card > *, .item > * { min-width: 0; max-width: 100%; }
-
-/* Typography */
-h1 {
-  font-size: 30px;
-  line-height: 36px;
-  font-weight: 350;
-  font-variation-settings: "wght" 350, "ROND" 20;
-  margin: 0 0 8px;
-  text-wrap: balance;
-  letter-spacing: -0.015em;
-}
-.intro {
-  font-size: 16px;
-  line-height: 23px;
-  color: var(--on-surface-variant);
-  margin: 0 0 14px;
-}
-h2 {
-  font-size: 22px;
-  line-height: 28px;
-  font-weight: 380;
-  font-variation-settings: "wght" 380, "ROND" 20;
-  margin: 0 0 12px;
-  text-wrap: balance;
-}
-h3 {
-  font-size: 17px;
-  line-height: 23px;
-  font-weight: 500;
-  margin: 0 0 4px;
-}
-p, ul, ol { margin: 0 0 10px; }
-p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
-strong, b { font-weight: 540; font-variation-settings: "wght" 540; }
-.tnum { font-variant-numeric: tabular-nums; }
-
-/* Neutral dotted link underlines */
-a {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: rgba(238, 242, 247, 0.55);
-  text-decoration-thickness: 0.08em;
-  text-decoration-skip-ink: none;
-  text-underline-offset: 0.23em;
-}
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* Header status & links */
-.header-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--on-surface-variant);
-  margin-bottom: 18px;
-}
-
-/* Tags / pills */
-.tag-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  font-size: 13px;
-  line-height: 17px;
-  font-weight: 540;
-  padding: 3px 10px;
-  border-radius: var(--r-pill);
-  background: var(--surface-dim);
-  color: var(--on-surface);
-}
-.tag--blue { background: var(--blue-bg); color: #66b2ff; }
-.tag--amber { background: var(--amber-bg); color: #ffbe55; }
-.tag--teal { background: var(--teal-bg); color: #5eead4; }
-.tag--purple { background: var(--purple-bg); color: #d0b5ff; }
-.tag-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: currentColor;
-}
-
-/* Balanced 4-tile Snapshot Strip */
-.facts {
-  width: 100%;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-@container lumi (max-width: 540px) {
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.fact {
-  background: var(--surface-bright);
-  border-radius: var(--r-l);
-  padding: 14px 16px;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.fact b {
-  display: block;
-  font-size: 18px;
-  line-height: 23px;
-  font-weight: 420;
-  font-variation-settings: "wght" 420, "ROND" 60;
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 3px;
-}
-.fact span {
-  display: block;
-  font-size: 13px;
-  line-height: 17px;
-  color: var(--on-surface-variant);
-}
-
-/* Dual Card */
-.dual {
-  width: 100%;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-@container lumi (max-width: 520px) {
-  .dual { grid-template-columns: 1fr; }
-}
-.dual > div {
-  background: var(--surface-bright);
-  border-radius: var(--r-l);
-  padding: 20px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.dual h3 {
-  font-size: 19px;
-  line-height: 25px;
-  font-weight: 420;
-  margin: 0;
-}
-.dual p {
-  font-size: 15px;
-  line-height: 21px;
-  color: var(--on-surface-variant);
-  margin: 0;
-}
-
-/* Pure-CSS Visual Phase Track */
-.track {
-  width: 100%;
-  background: var(--surface-bright);
-  border-radius: var(--r-l);
-  padding: 18px 20px;
-}
-.track-line {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-@container lumi (max-width: 480px) {
-  .track-line {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 12px;
-  }
-}
-.track-node {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-.track-bar {
-  height: 4px;
-  width: 100%;
-  border-radius: var(--r-pill);
-  background: var(--surface-high);
-}
-.track-node--blue .track-bar { background: var(--blue); }
-.track-node--amber .track-bar { background: var(--amber); }
-.track-node--teal .track-bar { background: var(--teal); }
-.track-node--purple .track-bar { background: var(--purple); }
-.track-ver {
-  font-size: 15px;
-  line-height: 20px;
-  font-weight: 540;
-  font-variant-numeric: tabular-nums;
-  color: var(--on-surface);
-}
-.track-label {
-  font-size: 13px;
-  line-height: 17px;
-  color: var(--on-surface-variant);
-}
-
-/* Full-width Card Shell */
-.lumi-card {
-  width: 100%;
-  margin: 0;
-  background: var(--surface-bright);
-  border-radius: var(--r-card);
-  padding: var(--sp-2xl);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-l);
-}
-@container lumi (max-width: 420px) {
-  .lumi-card {
-    border-radius: 28px;
-    padding: 20px 16px;
-  }
-}
-
-/* Shipped list */
-.ship-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
-.ship-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 11px 0;
-  margin: 0;
-}
-.ship-list li:first-child { padding-top: 2px; }
-.ship-list li:last-child { padding-bottom: 0; }
-.ship-list li + li { border-top: 1px solid var(--on-surface-low); }
-.ship-icon {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  margin-top: 1px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--blue-bg);
-  color: #66b2ff;
-}
-.ship-body {
-  flex: 1;
-  min-width: 0;
-  font-size: 15px;
-  line-height: 21px;
-  color: var(--on-surface);
-}
-.ship-body span {
-  display: block;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--on-surface-variant);
-  margin-top: 2px;
-}
-
-/* Standalone flat Item Stack for Upcoming Roadmap */
-.item-stack {
-  width: 100%;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.item {
-  width: 100%;
-  margin: 0;
-  background: var(--surface-bright);
-  border-radius: var(--r-l);
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.item-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.item h3 {
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 460;
-  margin: 0;
-}
-.item p {
-  font-size: 15px;
-  line-height: 21px;
-  color: var(--on-surface-variant);
-  margin: 0;
-}
-.bullet-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
-.bullet-list li {
-  font-size: 14.5px;
-  line-height: 20px;
-  color: var(--on-surface-variant);
-  padding: 8px 0;
-  margin: 0;
-}
-.bullet-list li:first-child { padding-top: 2px; }
-.bullet-list li:last-child { padding-bottom: 0; }
-.bullet-list li + li { border-top: 1px solid var(--on-surface-low); }
-.bullet-list li strong {
-  color: var(--on-surface);
-  font-weight: 540;
-}
-
-/* Section header with pill */
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 12px;
-  margin-bottom: 12px;
-}
-.section-head h2 { margin: 0; }
-
-/* Footer */
-.foot {
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--on-surface-variant);
-  padding-top: 6px;
-  border-top: 1px solid var(--on-surface-low);
-}
+:root{color-scheme:dark;--ff-sans:"Google Sans Flex","Google Sans",-apple-system,BlinkMacSystemFont,Roboto,sans-serif;--sp-xs:4px;--sp-s:8px;--sp-m:12px;--sp-l:16px;--sp-xl:20px;--sp-2xl:24px;--r-l:24px;--r-card:36px;--r-pill:9999px;--surface:#0b0e14;--surface-bright:#141923;--surface-dim:#1b2230;--surface-high:#232c3d;--on-surface:#eef2f7;--on-surface-variant:rgba(238,242,247,.66);--on-surface-low:rgba(238,242,247,.10);--blue:#0A84FF;--blue-bg:rgba(10,132,255,.14);--amber:#FF9F0A;--amber-bg:rgba(255,159,10,.14);--teal:#2dd4bf;--teal-bg:rgba(45,212,191,.13);--purple:#b892ff;--purple-bg:rgba(184,146,255,.14);--accent:#0A84FF}
+*,*::before,*::after{box-sizing:border-box}html,body{max-width:100%;overflow-x:clip}
+body{margin:0;background:var(--surface);color:var(--on-surface);font:400 17px/24px var(--ff-sans);-webkit-font-smoothing:antialiased}
+main.lumi-root{--page-px:16px;width:100%;max-width:680px;margin-inline:auto;padding:64px var(--page-px) 56px;display:flex;flex-direction:column;gap:var(--sp-2xl);container-type:inline-size;container-name:lumi}
+@media(min-width:560px){main.lumi-root{--page-px:24px;padding:72px var(--page-px) 64px}}
+main.lumi-root>section{width:100%}main.lumi-root>*,.lumi-card>*,.item>*{min-width:0;max-width:100%}
+h1{font-size:30px;line-height:36px;font-weight:350;margin:0 0 8px;letter-spacing:-.015em}
+.intro{font-size:16px;line-height:23px;color:var(--on-surface-variant);margin:0 0 14px}
+h2{font-size:22px;line-height:28px;font-weight:380;margin:0 0 12px}
+h3{font-size:17px;line-height:23px;font-weight:500;margin:0 0 4px}
+p,ul{margin:0 0 10px}p:last-child,ul:last-child{margin-bottom:0}strong,b{font-weight:540}.tnum{font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:underline dotted rgba(238,242,247,.55) .08em;text-underline-offset:.23em}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.header-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:14px;color:var(--on-surface-variant);margin-bottom:18px}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{display:inline-flex;align-items:center;gap:6px;width:fit-content;font-size:13px;line-height:17px;font-weight:540;padding:3px 10px;border-radius:var(--r-pill);background:var(--surface-dim);color:var(--on-surface)}
+.tag--blue{background:var(--blue-bg);color:#66b2ff}.tag--amber{background:var(--amber-bg);color:#ffbe55}.tag--teal{background:var(--teal-bg);color:#5eead4}.tag--purple{background:var(--purple-bg);color:#d0b5ff}
+.tag-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:currentColor}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@container lumi (max-width:540px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact{background:var(--surface-bright);border-radius:var(--r-l);padding:14px 16px;min-width:0}
+.fact b{display:block;font-size:18px;line-height:23px;font-weight:420;margin-bottom:3px}.fact span{display:block;font-size:13px;line-height:17px;color:var(--on-surface-variant)}
+.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@container lumi (max-width:520px){.dual{grid-template-columns:1fr}}
+.dual>div{background:var(--surface-bright);border-radius:var(--r-l);padding:20px;display:flex;flex-direction:column;gap:8px}
+.dual h3{font-size:19px;line-height:25px;font-weight:420;margin:0}.dual p{font-size:15px;line-height:21px;color:var(--on-surface-variant);margin:0}
+.track{background:var(--surface-bright);border-radius:var(--r-l);padding:18px 20px;margin-bottom:14px}
+.track-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@container lumi (max-width:480px){.track-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}}
+.track-node{display:flex;flex-direction:column;gap:6px}.track-bar{height:4px;border-radius:var(--r-pill);background:var(--surface-high)}
+.track-node--blue .track-bar{background:var(--blue)}.track-node--amber .track-bar{background:var(--amber)}.track-node--teal .track-bar{background:var(--teal)}.track-node--purple .track-bar{background:var(--purple)}
+.track-ver{font-size:15px;line-height:20px;font-weight:540}.track-label{font-size:13px;line-height:17px;color:var(--on-surface-variant)}
+.lumi-card{background:var(--surface-bright);border-radius:var(--r-card);padding:var(--sp-2xl)}@container lumi (max-width:420px){.lumi-card{border-radius:28px;padding:20px 16px}}
+.ship-list,.bullet-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.ship-list li{display:flex;align-items:flex-start;gap:12px;padding:11px 0}.ship-list li:first-child{padding-top:2px}.ship-list li:last-child{padding-bottom:0}.ship-list li+li,.bullet-list li+li{border-top:1px solid var(--on-surface-low)}
+.ship-icon{width:22px;height:22px;border-radius:50%;flex-shrink:0;margin-top:1px;display:inline-flex;align-items:center;justify-content:center;background:var(--blue-bg);color:#66b2ff}
+.ship-body{flex:1;min-width:0;font-size:15px;line-height:21px}.ship-body span{display:block;font-size:14px;line-height:20px;color:var(--on-surface-variant);margin-top:2px}
+.item-stack{display:flex;flex-direction:column;gap:12px}.item{background:var(--surface-bright);border-radius:var(--r-l);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.item h3{font-size:18px;line-height:24px;font-weight:460;margin:0}
+.bullet-list li{font-size:14.5px;line-height:20px;color:var(--on-surface-variant);padding:8px 0}.bullet-list li:first-child{padding-top:2px}.bullet-list li:last-child{padding-bottom:0}.bullet-list li strong{color:var(--on-surface)}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 12px;margin-bottom:12px}.section-head h2{margin:0}
+.foot{font-size:13px;line-height:18px;color:var(--on-surface-variant);padding-top:6px;border-top:1px solid var(--on-surface-low)}
 </style>
 </head>
 <body>
 <main class="lumi-root">
-
   <section>
     <div class="tag-row">
       <span class="tag tag--amber"><span class="tag-dot"></span>iOS v1.0 &middot; In App Store Review</span>
@@ -424,156 +58,55 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     </div>
     <h1>SpoolTrack - Filament Tracker</h1>
     <p class="intro">100% offline, no account, no subscription, no ads, unlimited spools, zero tracking. Here is what ships in v1.0 and what is coming next for makers.</p>
-    <div class="header-meta">
-      <span class="tnum">Updated Dec 27, 2026</span>
-      <a href="https://ignint.github.io/spooltrack-privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-    </div>
-
+    <div class="header-meta"><span class="tnum">Updated Dec 27, 2026</span><a href="https://ignint.github.io/spooltrack-privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></div>
     <div class="facts">
-      <div class="fact">
-        <b>100% Offline</b>
-        <span>All data stays on device</span>
-      </div>
-      <div class="fact">
-        <b>No Account</b>
-        <span>Open the app &amp; start tracking</span>
-      </div>
-      <div class="fact">
-        <b>Unlimited</b>
-        <span>Spools, no subscription</span>
-      </div>
-      <div class="fact">
-        <b>Zero Ads</b>
-        <span>Zero tracking or analytics</span>
-      </div>
+      <div class="fact"><b>100% Offline</b><span>All data stays on device</span></div>
+      <div class="fact"><b>No Account</b><span>Open the app &amp; start tracking</span></div>
+      <div class="fact"><b>Unlimited</b><span>Spools, no subscription</span></div>
+      <div class="fact"><b>Zero Ads</b><span>Zero tracking or analytics</span></div>
     </div>
   </section>
-
   <section>
     <h2>Launch status</h2>
     <div class="dual">
-      <div>
-        <span class="tag tag--amber">iOS &amp; iPadOS</span>
-        <h3>iOS v1.0</h3>
-        <p><strong>Submitted &mdash; In App Store Review.</strong> Waiting for Apple approval before going live on the App Store.</p>
-      </div>
-      <div>
-        <span class="tag tag--teal">Android</span>
-        <h3>Android v1.0</h3>
-        <p><strong>Built &amp; Tested &mdash; Preparing for Google Play Launch.</strong> Aligned with iOS so both platforms launch as v1.0.</p>
-      </div>
+      <div><span class="tag tag--amber">iOS &amp; iPadOS</span><h3>iOS v1.0</h3><p><strong>Submitted &mdash; In App Store Review.</strong> Waiting for Apple approval before going live on the App Store.</p></div>
+      <div><span class="tag tag--teal">Android</span><h3>Android v1.0</h3><p><strong>Built &amp; Tested &mdash; Preparing for Google Play Launch.</strong> Aligned with iOS so both platforms launch as v1.0.</p></div>
     </div>
   </section>
-
   <section>
-    <div class="section-head">
-      <h2>Shipped in v1.0</h2>
-      <span class="tag tag--blue">Core Release</span>
-    </div>
+    <div class="section-head"><h2>Shipped in v1.0</h2><span class="tag tag--blue">Core Release</span></div>
     <div class="lumi-card">
       <ul class="ship-list">
-        <li>
-          <span class="ship-icon" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>
-          <div class="ship-body">
-            <strong>Complete Filament Inventory</strong>
-            <span>Add, edit, and view every spool in your workshop with instant local persistence and no spool limits.</span>
-          </div>
-        </li>
-        <li>
-          <span class="ship-icon" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>
-          <div class="ship-body">
-            <strong>Quick-Subtract &amp; Undo</strong>
-            <span>Log filament usage right after a print with fast presets (-10g to -100g) and one-tap Undo.</span>
-          </div>
-        </li>
-        <li>
-          <span class="ship-icon" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>
-          <div class="ship-body">
-            <strong>CF / GF Nozzle Warnings</strong>
-            <span>Carbon Fiber and Glass Fiber badges include built-in hardened steel nozzle reminders for abrasive filaments.</span>
-          </div>
-        </li>
-        <li>
-          <span class="ship-icon" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>
-          <div class="ship-body">
-            <strong>Adaptive Contrast</strong>
-            <span>Color swatches, progress rings, and stock bars adapt cleanly across both dark and light modes.</span>
-          </div>
-        </li>
-        <li>
-          <span class="ship-icon" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>
-          <div class="ship-body">
-            <strong>Two-Row Combinable Filters</strong>
-            <span>Combine dynamic material chips with Low Stock, CF, and GF filters, plus an Empty (0g) indicator.</span>
-          </div>
-        </li>
-        <li>
-          <span class="ship-icon" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </span>
-          <div class="ship-body">
-            <strong>Zero Tracking, 100% Offline</strong>
-            <span>Your spool library lives exclusively on your device with no accounts, no cloud requirement, and no ads.</span>
-          </div>
-        </li>
+        <li><span class="ship-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div class="ship-body"><strong>Complete Filament Inventory</strong><span>Add, edit, and view every spool in your workshop with instant local persistence and no spool limits.</span></div></li>
+        <li><span class="ship-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div class="ship-body"><strong>Quick-Subtract &amp; Undo</strong><span>Log filament usage right after a print with fast presets (-10g to -100g) and one-tap Undo.</span></div></li>
+        <li><span class="ship-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div class="ship-body"><strong>CF / GF Nozzle Warnings</strong><span>Carbon Fiber and Glass Fiber badges include built-in hardened steel nozzle reminders for abrasive filaments.</span></div></li>
+        <li><span class="ship-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div class="ship-body"><strong>Adaptive Contrast</strong><span>Color swatches, progress rings, and stock bars adapt cleanly across both dark and light modes.</span></div></li>
+        <li><span class="ship-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div class="ship-body"><strong>Two-Row Combinable Filters</strong><span>Combine dynamic material chips with Low Stock, CF, and GF filters, plus an Empty (0g) indicator.</span></div></li>
+        <li><span class="ship-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div class="ship-body"><strong>Zero Tracking, 100% Offline</strong><span>Your spool library lives exclusively on your device with no accounts, no cloud requirement, and no ads.</span></div></li>
       </ul>
     </div>
   </section>
-
   <section>
     <h2>Public roadmap</h2>
-    <div class="track" aria-label="SpoolTrack public release phases" style="margin-bottom: 14px;">
+    <div class="track" aria-label="SpoolTrack public release phases">
       <div class="track-line">
-        <div class="track-node track-node--blue">
-          <div class="track-bar"></div>
-          <span class="track-ver">v1.0.1</span>
-          <span class="track-label">Filter Polish</span>
-        </div>
-        <div class="track-node track-node--amber">
-          <div class="track-bar"></div>
-          <span class="track-ver">v1.1</span>
-          <span class="track-label">Real-World Filament</span>
-        </div>
-        <div class="track-node track-node--teal">
-          <div class="track-bar"></div>
-          <span class="track-ver">v1.2</span>
-          <span class="track-label">Maker Power Tools</span>
-        </div>
-        <div class="track-node track-node--purple">
-          <div class="track-bar"></div>
-          <span class="track-ver">v2.0</span>
-          <span class="track-label">Ecosystem &amp; Sync</span>
-        </div>
+        <div class="track-node track-node--blue"><div class="track-bar"></div><span class="track-ver">v1.0.1</span><span class="track-label">Filters &amp; Swipes</span></div>
+        <div class="track-node track-node--amber"><div class="track-bar"></div><span class="track-ver">v1.1</span><span class="track-label">Real-World Filament</span></div>
+        <div class="track-node track-node--teal"><div class="track-bar"></div><span class="track-ver">v1.2</span><span class="track-label">Maker Power Tools</span></div>
+        <div class="track-node track-node--purple"><div class="track-bar"></div><span class="track-ver">v2.0</span><span class="track-label">Ecosystem &amp; Sync</span></div>
       </div>
     </div>
-
     <div class="item-stack">
       <div class="item">
-        <div class="item-head">
-          <h3>v1.0.1 &mdash; Polish &amp; Quick Fixes</h3>
-          <span class="tag tag--blue">Next Patch</span>
-        </div>
+        <div class="item-head"><h3>v1.0.1 &mdash; Polish &amp; Quick Fixes</h3><span class="tag tag--blue">Next Patch</span></div>
         <ul class="bullet-list">
+          <li><strong>Swipe actions on Home cards:</strong> swipe left to Delete (with confirmation or Undo) and swipe right to Edit without opening Detail first.</li>
           <li><strong>Conditional &ldquo;Clear filters&rdquo; link:</strong> appears only when filters are active, keeping the &ldquo;All&rdquo; chip scoped to material type.</li>
           <li><strong>Small usability polish:</strong> minor everyday interaction refinements based on early use.</li>
         </ul>
       </div>
-
       <div class="item">
-        <div class="item-head">
-          <h3>v1.1 &mdash; Real-World Filament</h3>
-          <span class="tag tag--amber">Next Major Update</span>
-        </div>
+        <div class="item-head"><h3>v1.1 &mdash; Real-World Filament</h3><span class="tag tag--amber">Next Major Update</span></div>
         <ul class="bullet-list">
           <li><strong>Printed swatch photos:</strong> add real sample photos on Home cards and the spool Detail view.</li>
           <li><strong>Kitchen-scale tare weighing:</strong> subtract empty spool weight from gross weight to calculate exact remaining grams.</li>
@@ -581,24 +114,16 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
           <li><strong>Optional Tip Jar:</strong> voluntary one-time tips to support ongoing development while keeping the app free and ad-free.</li>
         </ul>
       </div>
-
       <div class="item">
-        <div class="item-head">
-          <h3>v1.2 &mdash; Maker Power Tools</h3>
-          <span class="tag tag--teal">Planned</span>
-        </div>
+        <div class="item-head"><h3>v1.2 &mdash; Maker Power Tools</h3><span class="tag tag--teal">Planned</span></div>
         <ul class="bullet-list">
           <li><strong>Cross-platform JSON export / import:</strong> move or back up your entire spool library between iOS and Android manually with zero servers.</li>
           <li><strong>Camera color-picker:</strong> point your camera at a real spool to capture its color swatch.</li>
           <li><strong>Print cost calculator:</strong> estimate exact filament cost per print and track spend across your spools.</li>
         </ul>
       </div>
-
       <div class="item">
-        <div class="item-head">
-          <h3>v2.0 &mdash; Ecosystem &amp; Sync</h3>
-          <span class="tag tag--purple">Exploring</span>
-        </div>
+        <div class="item-head"><h3>v2.0 &mdash; Ecosystem &amp; Sync</h3><span class="tag tag--purple">Exploring</span></div>
         <ul class="bullet-list">
           <li><strong>Optional cross-platform cloud sync:</strong> being evaluated based on user demand while keeping offline-first use the default.</li>
           <li><strong>Home Screen widget:</strong> see your Low Stock count at a glance.</li>
@@ -607,11 +132,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       </div>
     </div>
   </section>
-
-  <section class="foot">
-    SpoolTrack - Filament Tracker &middot; 100% offline 3D printing filament inventory &middot; <a href="https://ignint.github.io/spooltrack-privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-  </section>
-
+  <section class="foot">SpoolTrack - Filament Tracker &middot; 100% offline 3D printing filament inventory &middot; <a href="https://ignint.github.io/spooltrack-privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></section>
 </main>
 </body>
 </html>
